@@ -12,7 +12,7 @@ export default function ResourcesScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={resources}
         keyExtractor={(item) => item.id}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Platform, useWindowDimensions } from 'react-native';
+import { View, FlatList, StyleSheet, Platform, useWindowDimensions, Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SectionTitle from '../components/SectionTitle';
@@ -15,9 +15,12 @@ export default function TestimonialsScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <View style={styles.header}>
         <SectionTitle title="Testimonials" subtitle="What leaders say about Circle" />
+      </View>
+      <View style={styles.tip}>
+        <Text style={styles.tipText}>Swipe to explore more stories</Text>
       </View>
       <FlatList
         data={testimonials}
@@ -65,6 +68,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(4),
     paddingTop: s(4),
     paddingBottom: s(2),
+  },
+  tip: {
+    alignSelf: 'center',
+    paddingHorizontal: s(3),
+    paddingVertical: s(2),
+    borderRadius: s(4),
+    backgroundColor: colors.primaryLight,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    marginBottom: s(3),
+  },
+  tipText: {
+    fontSize: s(3),
+    lineHeight: s(3) * 1.4,
+    fontWeight: '500',
+    color: colors.textSecondary,
+    letterSpacing: 0.2,
+    fontFamily: Platform.select({ ios: 'System', android: 'Roboto', default: 'System' }),
   },
   list: {
     paddingHorizontal: s(4),

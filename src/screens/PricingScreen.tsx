@@ -13,7 +13,7 @@ export default function PricingScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={pricingPlans}
         keyExtractor={(item) => item.id}
@@ -31,6 +31,16 @@ export default function PricingScreen() {
             />
           </View>
         )}
+        ListFooterComponent={
+          <View style={styles.pagination}>
+            {pricingPlans.map((plan) => (
+              <View
+                key={plan.id}
+                style={[styles.dot, plan.id === selectedPlanId && styles.dotActive]}
+              />
+            ))}
+          </View>
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -62,5 +72,21 @@ const styles = StyleSheet.create({
   separator: {
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.border,
+  },
+  pagination: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: s(2),
+    gap: s(2),
+  },
+  dot: {
+    width: s(2),
+    height: s(2),
+    borderRadius: s(1),
+    backgroundColor: colors.border,
+  },
+  dotActive: {
+    backgroundColor: colors.primary,
   },
 });

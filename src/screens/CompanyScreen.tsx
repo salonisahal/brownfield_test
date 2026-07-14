@@ -10,7 +10,7 @@ import { s } from '../theme/spacing';
 export default function CompanyScreen() {
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={companyValues}
         keyExtractor={(item) => item.id}

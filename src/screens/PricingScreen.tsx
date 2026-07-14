@@ -13,7 +13,7 @@ export default function PricingScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <FlatList
         data={pricingPlans}
         keyExtractor={(item) => item.id}

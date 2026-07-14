@@ -11,7 +11,7 @@ import { s } from '../theme/spacing';
 export default function FeaturesScreen() {
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <FlatList
         data={features}
         keyExtractor={(item) => item.id}

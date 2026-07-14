@@ -15,7 +15,7 @@ export default function TestimonialsScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={styles.header}>
         <SectionTitle title="Testimonials" subtitle="What leaders say about Circle" />
       </View>
